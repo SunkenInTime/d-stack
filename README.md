@@ -12,6 +12,7 @@ How I run coding agents day to day. Claude writes the code and makes the design 
   - `mock`: side-by-side UI variants on one static page, each changing one thing.
   - `dara-pr-making-rules`: how a change becomes a PR, from first repro to merged: ground truth by what the user meets, a before/after lede, Sol review, then seeing CI through. Its attachment guide uploads through an `upload-to-r2` skill that isn't included here; swap in your own file host.
   - `astra-loop`: settles a contested design or decision by going rounds with a second model until they converge.
+  - `model-roster`: behavioral spec sheet and delegation rules across Fable, Opus, Astra, Sol, and Neon (strengths, failure modes, reasoning caps, and when to push or escalate).
 
 The `agents/openai.yaml` files are Codex metadata. Claude Code ignores them.
 
