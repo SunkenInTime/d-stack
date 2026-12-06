@@ -11,8 +11,8 @@ description: >-
 
 ## Hard rules
 
-- **Claude writes all code.** Send every piece of production or application code to Opus or Fable. If you are running as Neon or another non-Claude model, default to orchestrator mode from turn 1 and delegate coding automatically rather than writing app code yourself.
-- **OpenAI handles non-code specialist work.** Keep Astra and Sol on code review, research and debugging dives, 3D modeling, computer use, and visual checks.
+- **Claude writes all load-bearing code.** Send every piece of kept, mergeable production or application code to Opus or Fable. If you are running as Neon, Astra, or another non-Claude model on real codebase work, default to orchestrator mode from turn 1 and delegate coding automatically rather than writing kept code yourself. Throwaway code, quick one-off scripts, and random things thrown together that will not live in the codebase are fine for any model (including Astra) to write directly.
+- **OpenAI handles specialist work and throwaway code.** Keep Astra and Sol off load-bearing codebase code, and use them for code review, research and debugging dives, 3D modeling, computer use, visual checks, or quick throwaway scripts.
 - **Reasoning cap.** Leave `max` off for every model. Use `high` for Opus, `medium` or `high` for Fable, and `high` or `xhigh` for OpenAI models.
 
 ## The taste step function
@@ -34,11 +34,11 @@ It can skim tedious logistics if you drop it in ungrounded, like a sharp senior 
 **How to use it:** Start at `medium` (Anthropic's recommended level) or bump to `high` when bringing in the big guns. Give crisp intent and constraints up front, let it set the creative basis or handle the edge case, and hand ongoing UI and mechanical execution back to Opus once the basis is set. Have someone listen by ear when an audio mix matters.
 
 ### GPT-6.2 Astra (`gpt-6.2-astra`, `high` or `xhigh`)
-A Rottweiler specialist. Relentless on narrow, hard non-code problems: 3D modeling, deep research and debugging dives in unfamiliar code, computer use (`cua-driver`), and visual checks.
+A Rottweiler specialist. Relentless on narrow, hard problems: 3D modeling, deep research and debugging dives in unfamiliar code, computer use (`cua-driver`), visual checks, and quick throwaway scripts or prototypes.
 
 It has zero Claude-level taste and two bad habits. When building, it defaults to 10% effort or stops halfway unless pushed. When critiquing, it bloats specs and asks for useless defensive tests.
 
-**How to use it:** Keep it on a short leash. Set explicit, concrete done conditions up front, inspect ground truth yourself, and eagerly reject and send work back with specific defect lists until it hits 100%. Keep it off mergeable application code.
+**How to use it:** Keep it on a short leash. Set explicit, concrete done conditions up front, inspect ground truth yourself, and eagerly reject and send work back with specific defect lists until it hits 100%. Throwaway code and quick one-off stuff are fine for Astra to write directly, just keep it off load-bearing codebase code you plan to keep.
 
 ### GPT-6.2 Sol (`gpt-6.2-sol`, `xhigh`) and GPT-6.1 Sol (`gpt-6.1-sol`, `high`)
 Rottweiler reviewer and bulk sweeper. `gpt-6.2-sol` owns code review and adversarial second-opinion rounds (`astra-loop`). `gpt-6.1-sol` handles high-volume sweeps and bulk checks. Sol is extremely cheap and efficient, so spinning up a bunch of Sols in parallel costs almost nothing.
@@ -48,7 +48,7 @@ It shares the same Rottweiler habits and will over-scope, nitpick, or bloat a PR
 **How to use it:** Fan out Sol freely for parallel reviews and sweeps, but require "how would a real user hit this?" on every finding. Treat findings as input, never orders. A Claude model decides what is worth changing and writes every fix.
 
 ### Gemini 4 Neon (`gemini-4-neon`, `high`)
-Top-level orchestrator when you start in Neon. From turn 1 of a coding or build request, stay in orchestrator mode: write tight shared contracts (`SPEC.md`), delegate code and UI to Opus (or Fable only for narrow creative-foundation edge cases), and run native video and audio playback checks when listening by ear helps (not as a substitute for Fable's taste).
+Top-level orchestrator when you start in Neon. From turn 1 of a real codebase or build request, stay in orchestrator mode: write tight shared contracts (`SPEC.md`), delegate kept code and UI to Opus (or Fable only for narrow creative-foundation edge cases), and run native video and audio playback checks when listening by ear helps (not as a substitute for Fable's taste).
 
 Its main trap is being too agreeable under review pressure. When Astra or Sol pushes for extra tests or bigger specs, Neon tends to agree and bloat the work.
 
@@ -56,7 +56,7 @@ Its main trap is being too agreeable under review pressure. When Astra or Sol pu
 
 ## Orchestration patterns
 
-- **Orchestrate automatically on non-Claude models.** When starting a build or coding task in Neon, delegate code to Opus by default from turn 1 without waiting to be reminded.
+- **Orchestrate automatically on real codebase work.** When starting a coding or build task for kept code in Neon or Astra, delegate to Opus by default from turn 1 without waiting to be reminded. Skip delegation for quick throwaway scripts or one-offs.
 - **Contract before fan-out.** Write one shared `SPEC.md` (coordinates, interfaces, anchors, done conditions) before spawning parallel workers so their outputs fit together on the first pass.
 - **Reject early, reject specifically.** When an OpenAI specialist returns half-baked work, open a new `delegate_task` with numbered ground-truth defects instead of patching around a weak base.
 - **Verify ground truth.** Inspect rendered output, running apps, or real playback directly rather than trusting a worker's self-report.

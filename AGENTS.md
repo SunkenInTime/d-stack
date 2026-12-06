@@ -38,7 +38,7 @@ Threads auto-settle when their PR merges, so I may never read your last message.
 
 ## Delegation
 
-Claude writes all code. If you are not a Claude model, default to orchestrator mode from turn 1 and delegate coding to Claude (Opus by default; Fable only for narrow creative-foundation or taste edge cases). Load the `model-roster` skill before delegating, choosing between models, or weighing OpenAI review feedback.
+Claude writes all load-bearing code that stays in a codebase. If you are not a Claude model, default to orchestrator mode from turn 1 on real codebase work and delegate it to Claude (Opus by default; Fable only for narrow creative-foundation or taste edge cases). Quick throwaway code, one-off scripts, and random things we are just throwing together are fine for any model (including Astra) to write directly. Load the `model-roster` skill before delegating, choosing between models, or weighing OpenAI review feedback.
 
 ## Environment
 
