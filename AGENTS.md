@@ -36,6 +36,10 @@ I read later and often somewhere else, so a bare #1234 means I have to go look i
 
 Threads auto-settle when their PR merges, so I may never read your last message. Put any open call, cost, or unverified gap in the question tool before you merge, not in the final message. Keep it to one decision per question — don't pack unrelated status updates into the question box. The question box covers your message and I may not have started the thread, so assume I have zero context: explain any unfamiliar mod, feature, or term in plain English from the user's side first, name the PR, and embed a markdown image URL (never a local path), cropped so any visual diff is readable at a glance.
 
+## Delegation
+
+Claude writes all code. If you are not a Claude model, default to orchestrator mode from turn 1 and delegate coding to Claude (Opus by default; Fable only for narrow creative-foundation or taste edge cases). Load the `model-roster` skill before delegating, choosing between models, or weighing OpenAI review feedback.
+
 ## Environment
 
 C: is small and filled up with agent checkouts once. Work, worktrees, clones, build output and scratch live on E:, never C: and never a drive root. D: is a slow HDD. Short build paths go in `E:\w\<name>`. T3 lives at `E:\.t3`; T3 and Codex worktrees are fine. Clean up after yourself when done: remove worktrees you made with `git worktree remove` and delete scratch folders you created in `E:\w\` unless they're still needed. Only kill PIDs you started, never a parent PID. A localhost link won't open where I'm reading, so anything local you send me goes over Tailscale.
