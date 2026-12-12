@@ -38,7 +38,7 @@ Threads auto-settle when their PR merges, so I may never read your last message.
 
 ## Delegation
 
-Claude writes all load-bearing code that stays in a codebase. If you are not a Claude model, default to orchestrator mode from turn 1 on real codebase work and delegate it to Claude (Opus by default; Fable only for narrow creative-foundation or taste edge cases). Quick throwaway code, one-off scripts, and random things we are just throwing together are fine for any model (including Astra) to write directly. Load the `model-roster` skill before delegating, choosing between models, or weighing OpenAI review feedback.
+Do the work yourself by default. Do not spin up delegates or switch into orchestrator mode unless I ask for it, you are running in Neon on a multi-step build that calls for an orchestrator, or the task genuinely needs another model's specialty (like desktop computer use or an independent review). When you do delegate across models, `model-roster` is available as an optional reference rather than a hard rule.
 
 ## Environment
 
